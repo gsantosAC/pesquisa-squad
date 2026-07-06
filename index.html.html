@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pesquisa de Feedbacks 360° · Ana Couto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F7FB; --panel:#FFFFFF; --panel-2:#FCFCFE;
+  --ink:#14161F; --ink-2:#41465A; --ink-3:#878DA3;
+  --line:#E9E9F1; --line-2:#F1F1F7;
+  --accent:#4B3FD4; --accent-soft:#EEEBFF;
+  --r1:#E14A4F; --r2:#EF9B36; --r3:#3E93D1; --r4:#23B477;
+  --r1-bg:#FCEAEB; --r2-bg:#FCF1E2; --r3-bg:#E8F2FB; --r4-bg:#E4F6EE;
+  --shadow:0 1px 2px rgba(20,22,31,.04),0 6px 22px rgba(20,22,31,.05);
+  --radius:14px;
+  --display:'Space Grotesk',sans-serif;
+  --body:'Inter',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);background:var(--paper);color:var(--ink);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding:clamp(16px,4vw,44px);
+}
+.wrap{max-width:1080px;margin:0 auto}
+
+/* ---------- Header ---------- */
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--accent);display:inline-block}
+h1{
+  font-family:var(--display);font-weight:700;font-size:clamp(30px,5.4vw,52px);
+  line-height:1.02;letter-spacing:-.02em;margin-bottom:10px;
+}
+h1 em{font-style:normal;color:var(--accent)}
+.sub{color:var(--ink-2);font-size:15px;max-width:60ch}
+.sub b{font-weight:600;color:var(--ink)}
+
+/* ---------- Squad filter ---------- */
+.filterbar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:30px 0 8px;
+}
+.filterbar .lbl{
+  font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ink-3);font-weight:600;margin-right:4px;
+}
+.pill{
+  border:1px solid var(--line);background:var(--panel);color:var(--ink-2);
+  font-family:var(--body);font-size:13px;font-weight:600;
+  padding:7px 15px;border-radius:999px;cursor:pointer;transition:.15s;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.pill:hover{border-color:#cfcfe0;color:var(--ink)}
+.pill .ct{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.pill[aria-pressed="true"] .ct{color:#b8b6d8}
+.pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- KPI cards ---------- */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0 8px}
+.kpi{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 18px 16px;box-shadow:var(--shadow);
+}
+.kpi .k-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.kpi .k-val{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.1;margin-top:8px;letter-spacing:-.02em}
+.kpi .k-val small{font-size:16px;color:var(--ink-3);font-weight:500;margin-left:2px}
+.kpi .k-note{font-size:12px;color:var(--ink-3);margin-top:3px}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:34px 0 18px;border-bottom:1px solid var(--line);padding-bottom:0}
+.tab{
+  border:0;background:none;font-family:var(--body);font-size:13.5px;font-weight:600;
+  color:var(--ink-3);padding:10px 14px;cursor:pointer;position:relative;border-radius:8px 8px 0 0;
+  transition:.15s;white-space:nowrap;
+}
+.tab:hover{color:var(--ink-2);background:var(--line-2)}
+.tab[aria-selected="true"]{color:var(--ink)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2.5px;background:var(--accent);border-radius:2px}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* ---------- Section header ---------- */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+.sec-title{font-family:var(--display);font-weight:600;font-size:21px;letter-spacing:-.01em}
+.sec-meta{font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.sort{display:flex;gap:6px;align-items:center}
+.sort .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.sortbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink-2);font-size:12px;font-weight:600;padding:5px 11px;border-radius:8px;cursor:pointer;transition:.15s}
+.sortbtn:hover{border-color:#cfcfe0}
+.sortbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:#cfc6ff;color:var(--accent)}
+.sortbtn:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+
+/* ---------- Overview category grid ---------- */
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.cat-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;text-align:left;font-family:inherit;
+}
+.cat-card:hover{transform:translateY(-2px);border-color:#d6d6e6;box-shadow:0 6px 26px rgba(20,22,31,.08)}
+.cat-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cat-card .cc-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cat-card .cc-name{font-family:var(--display);font-weight:600;font-size:16px}
+.cat-card .cc-n{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.cat-card .cc-avg{font-family:var(--display);font-weight:700;font-size:30px;margin:10px 0 12px;letter-spacing:-.02em}
+.cat-card .cc-avg small{font-size:14px;color:var(--ink-3);font-weight:500}
+
+/* ---------- People list ---------- */
+.people{display:flex;flex-direction:column;gap:9px}
+.prow{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:13px 16px;display:grid;grid-template-columns:26px 1fr 132px 96px;
+  align-items:center;gap:14px;box-shadow:var(--shadow);transition:.12s;
+}
+.prow:hover{border-color:#dcdce9}
+.prow .rank{font-family:var(--mono);font-size:13px;color:var(--ink-3);font-weight:600;text-align:right}
+.prow .pname{font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .pn-sub{font-size:11.5px;color:var(--ink-3);font-weight:500;margin-top:1px}
+.dist{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--line-2)}
+.dist span{display:block;height:100%}
+.distwrap{display:flex;flex-direction:column;gap:5px}
+.distwrap .dn{font-family:var(--mono);font-size:10px;color:var(--ink-3)}
+.avgbadge{display:flex;align-items:center;justify-content:flex-end;gap:9px}
+.avgbadge .av{font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.02em}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0 18px;font-size:12px;color:var(--ink-2)}
+.legend .li{display:flex;align-items:center;gap:6px}
+.legend .sw{width:11px;height:11px;border-radius:3px}
+
+/* ---------- Comments ---------- */
+.cmts{display:flex;flex-direction:column;gap:12px}
+.cmt{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:15px 18px;box-shadow:var(--shadow);position:relative;
+}
+.cmt .c-meta{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:999px}
+.tag.sq{background:var(--line-2);color:var(--ink-2)}
+.tag.ct{background:var(--accent-soft);color:var(--accent)}
+.cmt p{font-size:14px;color:var(--ink);line-height:1.6;white-space:pre-line}
+.empty{color:var(--ink-3);font-size:14px;padding:30px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+
+footer{margin-top:42px;padding-top:18px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+@media(max-width:780px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .cat-grid{grid-template-columns:1fr}
+  .prow{grid-template-columns:22px 1fr 80px;grid-template-areas:"r n a" "r d a"}
+  .prow .rank{grid-area:r}.prow .pinfo{grid-area:n}.prow .distwrap{grid-area:d;grid-column:2/4}.prow .avgbadge{grid-area:a}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+.sentbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.sentpill{border:1px solid var(--line);background:var(--panel);color:var(--ink-2);font-family:var(--body);font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+.sentpill:hover{border-color:#cfcfe0;color:var(--ink)}
+.sentpill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sentpill .sct{font-family:var(--mono);font-size:10.5px;color:var(--ink-3)}
+.sentpill[aria-pressed="true"] .sct{color:#b8b6d8}
+.sentpill .sdot{width:8px;height:8px;border-radius:50%}
+.sentpill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmt-group{margin-bottom:22px}
+.cmt-grouphead{font-family:var(--display);font-weight:600;font-size:14px;color:var(--ink-2);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.cmt-grouphead span{font-family:var(--mono);font-size:11px;color:var(--ink-3);font-weight:600}
+.tag.sent{font-weight:700}
+.catbar{margin-bottom:10px}
+
+.uploadbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 0}
+.ub-btn{font-family:var(--body);font-weight:600;font-size:13.5px;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:10px 18px;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+.ub-btn:hover{background:#3d32b8}
+.ub-btn:disabled{opacity:.6;cursor:default}
+.ub-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ub-status{font-family:var(--mono);font-size:11.5px;color:var(--ink-3)}
+.ub-status.err{color:var(--r1)}
+.ub-status b{color:var(--ink-2);font-weight:600}
+
+.gate{position:fixed;inset:0;background:var(--paper);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.gate-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:34px 30px;max-width:360px;width:100%;text-align:center}
+.gate-title{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.gate-sub{color:var(--ink-2);font-size:13.5px;margin-bottom:20px;line-height:1.45}
+.gate-input{width:100%;font-family:var(--body);font-size:15px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;outline:none;transition:.15s}
+.gate-input:focus{border-color:var(--accent)}
+.gate-btn{width:100%;font-family:var(--body);font-weight:600;font-size:14px;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:12px;cursor:pointer;transition:.15s}
+.gate-btn:hover{background:#3d32b8}
+.gate-err{color:var(--r1);font-size:12.5px;margin-top:10px;min-height:16px}
+
+</style>
+</head>
+<body>
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <div class="gate-title">Pesquisa de <span style="color:var(--accent)">Squad</span></div>
+    <p class="gate-sub">Acesso restrito. Digite a senha para continuar.</p>
+    <input type="password" id="gatePass" class="gate-input" placeholder="Senha" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="gateBtn" class="gate-btn" type="button">Entrar</button>
+    <div id="gateErr" class="gate-err" role="alert"></div>
+  </div>
+</div>
+<div class="wrap">
+  <header>
+    <h1>Pesquisa de <em>Squad</em></h1>
+    <p class="sub" id="sub"></p>
+  </header>
+
+  <div class="uploadbar">
+    <button class="ub-btn" id="ubBtn" type="button">Atualizar dados (CSV)</button>
+    <input type="file" id="ubFile" accept=".csv,text/csv" hidden>
+    <span class="ub-status" id="ubStatus"></span>
+  </div>
+
+  <div class="filterbar" id="quarterbar" role="group" aria-label="Filtrar por trimestre">
+    <span class="lbl">Trimestre</span>
+  </div>
+
+  <div class="filterbar" id="squadbar" role="group" aria-label="Filtrar por squad">
+    <span class="lbl">Squad</span>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+
+  <main id="view"></main>
+
+  <footer>
+    <span id="foot-left"></span>
+    <span>Escala 1–4 · 4 = melhor avaliação</span>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<script id="data" type="application/json">{"meta": {"totalResponses": 17, "totalRatings": 494, "totalComments": 24, "dateMin": "2026-06-23 18:30:35", "dateMax": "2026-06-23 22:36:34", "scaleMin": 1, "scaleMax": 4}, "squadCounts": {"LARANJA": 9, "VERDE": 6, "AZUL": 1, "MULTISQUAD": 1}, "categories": [{"id": "consultores", "name": "Consultores"}, {"id": "lideres_clientes", "name": "Líderes Clientes"}, {"id": "lideres_de_negocio", "name": "Líderes de Negócio"}, {"id": "time_de_relacionamento", "name": "Time de Relacionamento"}, {"id": "lideres_de_expertises", "name": "Líderes de Expertises"}, {"id": "time_de_execucao", "name": "Time de Execução"}], "ratings": [{"r": 1, "squad": "AZUL", "cat": "lideres_clientes", "person": "Luiza Cortoni", "score": 4}, {"r": 1, "squad": "AZUL", "cat": "time_de_relacionamento", "person": "Carolina Cintra", "score": 4}, {"r": 1, "squad": "AZUL", "cat": "time_de_relacionamento", "person": "Fernanda Kohlmann", "score": 4}, {"r": 1, "squad": "AZUL", "cat": "lideres_de_expertises", "person": "Bárbara Cecília (Planejamento)", "score": 3}, {"r": 1, "squad": "AZUL", "cat": "lideres_de_expertises", "person": "Marina Prates (Planejamento)", "score": 4}, {"r": 1, "squad": "AZUL", "cat": "lideres_de_expertises", "person": "Nilton Jr (DA)", "score": 4}, {"r": 1, "squad": "AZUL", "cat": "time_de_execucao", "person": "Lorrany Ferreira (Planejamento)", "score": 4}, {"r": 1, "squad": "AZUL", "cat": "time_de_execucao", "person": "Tereza Torres (Planejamento)", "score": 4}, {"r": 1, "squad": "AZUL", "cat": "time_de_execucao", "person": "Thalyta Munhoz (Estratégia)", "score": 4}, {"r": 2, "squad": "LARANJA", "cat": "consultores", "person": "Danilo Cid", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "consultores", "person": "Fernanda Galluzzi", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Erika Pinheiro", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Luiza Cortoni", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Luciane Neno", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Fernando Rocco", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Debora Galvão", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Roberta Konrath", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Alexandre Vasquez (Redação)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Amanda Cinelli (Conteúdo)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Fernanda Casas (Design)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Gabriel Martoni (Design)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Erick Cruz (Design)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gabriel Reis (DA)", "score": 2}, {"r": 2, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Igor Oliveira (Design)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Leonardo Knust (Design)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Luiza Vaz (Design)", "score": 3}, {"r": 2, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Marcela Bomfin (Conteúdo)", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "consultores", "person": "Danilo Cid", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "consultores", "person": "Fernanda Galluzzi", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Roberta Konrath", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Alexandre Vasquez (Redação)", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Amanda Cinelli (Conteúdo)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bárbara Cecília (Planejamento)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Gabriel Martoni (Design)", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Luisa Simões Maia (Mídia)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Marina Bruzadin (Estratégia)", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Paola Gasparini (RTV)", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Pedro Gouveia (Dr. Criação)", "score": 2}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Rodrigo Cardozo (DA)", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Stefany Pauly (Design de Produto)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Andre de Miranda (Arte Final)", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Emanuel Carvalho (Redação)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gabriel Reis (DA)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lucia Rabello (Arte Final)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Nathalia Bertozzi (Design de Serviço)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Patrícia Ferreira (DA)", "score": 3}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Tereza Torres (Planejamento)", "score": 4}, {"r": 3, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Thales Balbino (Estratégia)", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_negocio", "person": "Luciane Neno", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Bárbara Cecília (Planejamento)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Manzano (Redação)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Maya (DA)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Louise Alves (Estratégia)", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Luisa Simões Maia (Mídia)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Marcela Bomfin (Conteúdo)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Natalia Silvestre (Mídia)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Paola Gasparini (RTV)", "score": 2}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Pedro Gouveia (Dr. Criação)", "score": 2}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Rafael Torres (Design)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Stefany Pauly (Design de Produto)", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Thomas Cosin (Design)", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Vanessa Freire (Planejamento)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Andre de Miranda (Arte Final)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lorrany Ferreira (Planejamento)", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucia Rabello (Arte Final)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Luiza Vaz (Design)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Marcela Bomfin (Conteúdo)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Nathalia Bertozzi (Design de Serviço)", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Sofie Guedes (Redação)", "score": 2}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tereza Torres (Planejamento)", "score": 4}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tomás Backheuser (Estratégia)", "score": 3}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "person": "Yuri Buratto (Estratégia)", "score": 4}, {"r": 5, "squad": "LARANJA", "cat": "consultores", "person": "Danilo Cid", "score": 3}, {"r": 5, "squad": "LARANJA", "cat": "consultores", "person": "Fernanda Galluzzi", "score": 3}, {"r": 5, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 3}, {"r": 5, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 3}, {"r": 5, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Debora Galvão", "score": 2}, {"r": 5, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Alexandre Vasquez (Redação)", "score": 2}, {"r": 5, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Amanda Cinelli (Conteúdo)", "score": 3}, {"r": 5, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bárbara Cecília (Planejamento)", "score": 3}, {"r": 5, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Pedro Gouveia (Dr. Criação)", "score": 3}, {"r": 5, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Rodrigo Cardozo (DA)", "score": 4}, {"r": 5, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Emanuel Carvalho (Redação)", "score": 4}, {"r": 5, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gabriel Reis (DA)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "consultores", "person": "Danilo Cid", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "consultores", "person": "Fernanda Galluzzi", "score": 3}, {"r": 6, "squad": "VERDE", "cat": "lideres_clientes", "person": "Erika Pinheiro", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_negocio", "person": "Luciane Neno", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Ana Beatriz", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Nando Contato (DA)", "score": 3}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Louise Alves (Estratégia)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Marcela Bomfin (Conteúdo)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Rafael Torres (Design)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Rodrigo Cardozo (DA)", "score": 3}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Stefany Pauly (Design de Produto)", "score": 3}, {"r": 6, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Thomas Cosin (Design)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_execucao", "person": "Andre de Miranda (Arte Final)", "score": 3}, {"r": 6, "squad": "VERDE", "cat": "time_de_execucao", "person": "Giovanna Merlin (Design de Produto)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_execucao", "person": "Leonardo Knust (Design)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_execucao", "person": "Luiza Vaz (Design)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 4}, {"r": 6, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tomás Backheuser (Estratégia)", "score": 4}, {"r": 7, "squad": "MULTISQUAD", "cat": "consultores", "person": "Danilo Cid", "score": 4}, {"r": 7, "squad": "MULTISQUAD", "cat": "consultores", "person": "Fernanda Galluzzi", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_clientes", "person": "Luiza Cortoni", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 2}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_negocio", "person": "Luciane Neno", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 2}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_negocio", "person": "Fernando Rocco", "score": 2}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_relacionamento", "person": "Ana Beatriz", "score": 1}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 1}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_relacionamento", "person": "Carolina Cintra", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_relacionamento", "person": "Debora Galvão", "score": 4}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_relacionamento", "person": "Fernanda Kohlmann", "score": 4}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 4}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Agnelo Sampaio  (Redação)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Alexandre Vasquez (Redação)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Amanda Cinelli (Conteúdo)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Bárbara Cecília (Planejamento)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Fernanda Casas (Design)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Fernanda Manzano (Redação)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Fernanda Maya (DA)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Nando Contato (DA)", "score": 4}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Gabriel Martoni (Design)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Isabella Herdy (Estratégia)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Louise Alves (Estratégia)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Lucas Figueira (Conteúdo)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Luisa Simões Maia (Mídia)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Marcela Bomfin (Conteúdo)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Marina Bruzadin (Estratégia)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Marina Prates (Planejamento)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Natalia Silvestre (Mídia)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Nilton Jr (DA)", "score": 4}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Paola Gasparini (RTV)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Pedro Gouveia (Dr. Criação)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Rafael Torres (Design)", "score": 2}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Rodrigo Cardozo (DA)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Stefany Pauly (Design de Produto)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Taynara Lacerda (Mídia)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Thomas Cosin (Design)", "score": 2}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_de_expertises", "person": "Vanessa Freire (Planejamento)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Emanuel Carvalho (Redação)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Gabriel Reis (DA)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Igor Oliveira (Design)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Lorrany Ferreira (Planejamento)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Lucas Taue (DA)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Marcela Bomfin (Conteúdo)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 2}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Nathalia Bertozzi (Design de Serviço)", "score": 2}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Patrícia Ferreira (DA)", "score": 3}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Sofie Guedes (Redação)", "score": 2}, {"r": 7, "squad": "MULTISQUAD", "cat": "time_de_execucao", "person": "Victor Zamur (Redação)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "consultores", "person": "Danilo Cid", "score": 3}, {"r": 8, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Erika Pinheiro", "score": 3}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Luciane Neno", "score": 3}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 2}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Fernando Rocco", "score": 3}, {"r": 8, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Fernanda Kohlmann", "score": 3}, {"r": 8, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Roberta Konrath", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Amanda Cinelli (Conteúdo)", "score": 3}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Fernanda Casas (Design)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Gabriel Martoni (Design)", "score": 2}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Marina Prates (Planejamento)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Rafael Torres (Design)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Stefany Pauly (Design de Produto)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Thomas Cosin (Design)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Andre de Miranda (Arte Final)", "score": 3}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Erick Cruz (Design)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Felipe Garcia (Design)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Giovanna Merlin (Design de Produto)", "score": 3}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Igor Oliveira (Design)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Isadora Doria (Estratégia)", "score": 3}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Leonardo Knust (Design)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lucia Rabello (Arte Final)", "score": 4}, {"r": 8, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 4}, {"r": 9, "squad": "LARANJA", "cat": "consultores", "person": "Danilo Cid", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Erika Pinheiro", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Luiza Cortoni", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Luciane Neno", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 2}, {"r": 9, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Ana Beatriz", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Debora Galvão", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Fernanda Kohlmann", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Roberta Konrath", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Amanda Cinelli (Conteúdo)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Fernanda Casas (Design)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Gabriel Martoni (Design)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Isabella Herdy (Estratégia)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Louise Alves (Estratégia)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Marcela Bomfin (Conteúdo)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Marina Bruzadin (Estratégia)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Rafael Torres (Design)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Stefany Pauly (Design de Produto)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Erick Cruz (Design)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Giovanna Merlin (Design de Produto)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Igor Oliveira (Design)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Isadora Doria (Estratégia)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Leonardo Knust (Design)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lorrany Ferreira (Planejamento)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Luiza Vaz (Design)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Marcela Bomfin (Conteúdo)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Nathalia Bertozzi (Design de Serviço)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Thales Balbino (Estratégia)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Thalyta Munhoz (Estratégia)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Tomás Backheuser (Estratégia)", "score": 3}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Yuri Buratto (Estratégia)", "score": 3}, {"r": 10, "squad": "VERDE", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_negocio", "person": "Luciane Neno", "score": 2}, {"r": 10, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Ana Beatriz", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Agnelo Sampaio  (Redação)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Alexandre Vasquez (Redação)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Maya (DA)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Nando Contato (DA)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Louise Alves (Estratégia)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Luisa Simões Maia (Mídia)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Nilton Jr (DA)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Pedro Gouveia (Dr. Criação)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Rafael Torres (Design)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Rodrigo Cardozo (DA)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Vanessa Freire (Planejamento)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "time_de_execucao", "person": "Emanuel Carvalho (Redação)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "time_de_execucao", "person": "Gabriel Reis (DA)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucas Taue (DA)", "score": 2}, {"r": 10, "squad": "VERDE", "cat": "time_de_execucao", "person": "Sofie Guedes (Redação)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tomás Backheuser (Estratégia)", "score": 4}, {"r": 10, "squad": "VERDE", "cat": "time_de_execucao", "person": "Victor Zamur (Redação)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "consultores", "person": "Danilo Cid", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "consultores", "person": "Fernanda Galluzzi", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "lideres_clientes", "person": "Erika Pinheiro", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Ana Beatriz", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Casas (Design)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Manzano (Redação)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Maya (DA)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Nando Contato (DA)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Louise Alves (Estratégia)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Marcela Bomfin (Conteúdo)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Natalia Silvestre (Mídia)", "score": 2}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Paola Gasparini (RTV)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Pedro Gouveia (Dr. Criação)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Rafael Torres (Design)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Stefany Pauly (Design de Produto)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Vanessa Freire (Planejamento)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Leonardo Knust (Design)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lorrany Ferreira (Planejamento)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucia Rabello (Arte Final)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Luiza Vaz (Design)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Marcela Bomfin (Conteúdo)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 3}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Nathalia Bertozzi (Design de Serviço)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Sofie Guedes (Redação)", "score": 2}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tereza Torres (Planejamento)", "score": 4}, {"r": 11, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tomás Backheuser (Estratégia)", "score": 3}, {"r": 12, "squad": "VERDE", "cat": "consultores", "person": "Danilo Cid", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "consultores", "person": "Fernanda Galluzzi", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_clientes", "person": "Erika Pinheiro", "score": 2}, {"r": 12, "squad": "VERDE", "cat": "lideres_clientes", "person": "Luiza Cortoni", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_negocio", "person": "Luciane Neno", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_negocio", "person": "Fernando Rocco", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Ana Beatriz", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Carolina Cintra", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Debora Galvão", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Fernanda Kohlmann", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Roberta Konrath", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Agnelo Sampaio  (Redação)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Alexandre Vasquez (Redação)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Amanda Cinelli (Conteúdo)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Bárbara Cecília (Planejamento)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Casas (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Manzano (Redação)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Maya (DA)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Nando Contato (DA)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Gabriel Martoni (Design)", "score": 3}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Isabella Herdy (Estratégia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Louise Alves (Estratégia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Luisa Simões Maia (Mídia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Marcela Bomfin (Conteúdo)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Marina Bruzadin (Estratégia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Marina Prates (Planejamento)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Natalia Silvestre (Mídia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Nilton Jr (DA)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Paola Gasparini (RTV)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Pedro Gouveia (Dr. Criação)", "score": 2}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Rafael Torres (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Rodrigo Cardozo (DA)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Stefany Pauly (Design de Produto)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Taynara Lacerda (Mídia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Thomas Cosin (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Vanessa Freire (Planejamento)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Andre de Miranda (Arte Final)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Emanuel Carvalho (Redação)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Erick Cruz (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Felipe Garcia (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Gabriel Reis (DA)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Giovanna Merlin (Design de Produto)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Igor Oliveira (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Isadora Doria (Estratégia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Leonardo Knust (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lorrany Ferreira (Planejamento)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucas Taue (DA)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucia Rabello (Arte Final)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Luiza Vaz (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Marcela Bomfin (Conteúdo)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Nathalia Bertozzi (Design de Serviço)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Patrícia Ferreira (DA)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Sofie Guedes (Redação)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tereza Torres (Planejamento)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Thales Balbino (Estratégia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Thalyta Munhoz (Estratégia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tomás Backheuser (Estratégia)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Victor Zamur (Redação)", "score": 4}, {"r": 12, "squad": "VERDE", "cat": "time_de_execucao", "person": "Yuri Buratto (Estratégia)", "score": 4}, {"r": 13, "squad": "LARANJA", "cat": "consultores", "person": "Danilo Cid", "score": 1}, {"r": 13, "squad": "LARANJA", "cat": "consultores", "person": "Fernanda Galluzzi", "score": 2}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 2}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Fernando Rocco", "score": 4}, {"r": 13, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Carolina Cintra", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Debora Galvão", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Fernanda Kohlmann", "score": 4}, {"r": 13, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 4}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Agnelo Sampaio  (Redação)", "score": 4}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Alexandre Vasquez (Redação)", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bárbara Cecília (Planejamento)", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Fernanda Manzano (Redação)", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Nando Contato (DA)", "score": 4}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Nilton Jr (DA)", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Paola Gasparini (RTV)", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Pedro Gouveia (Dr. Criação)", "score": 4}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Rodrigo Cardozo (DA)", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Emanuel Carvalho (Redação)", "score": 4}, {"r": 13, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gabriel Reis (DA)", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Luiza Vaz (Design)", "score": 4}, {"r": 13, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Sofie Guedes (Redação)", "score": 3}, {"r": 13, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Tereza Torres (Planejamento)", "score": 4}, {"r": 14, "squad": "LARANJA", "cat": "consultores", "person": "Danilo Cid", "score": 2}, {"r": 14, "squad": "LARANJA", "cat": "consultores", "person": "Fernanda Galluzzi", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Erika Pinheiro", "score": 2}, {"r": 14, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Luiza Cortoni", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 2}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 2}, {"r": 14, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Ana Beatriz", "score": 2}, {"r": 14, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 4}, {"r": 14, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Carolina Cintra", "score": 2}, {"r": 14, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Debora Galvão", "score": 1}, {"r": 14, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Fernanda Kohlmann", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Roberta Konrath", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Alexandre Vasquez (Redação)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bárbara Cecília (Planejamento)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Nando Contato (DA)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Gabriel Martoni (Design)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Luisa Simões Maia (Mídia)", "score": 2}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Marina Prates (Planejamento)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Nilton Jr (DA)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Paola Gasparini (RTV)", "score": 2}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Pedro Gouveia (Dr. Criação)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Rodrigo Cardozo (DA)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Andre de Miranda (Arte Final)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Emanuel Carvalho (Redação)", "score": 4}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gabriel Reis (DA)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Giovanna Merlin (Design de Produto)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Luiza Vaz (Design)", "score": 4}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Patrícia Ferreira (DA)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Sofie Guedes (Redação)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Tereza Torres (Planejamento)", "score": 4}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Thales Balbino (Estratégia)", "score": 3}, {"r": 14, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Victor Zamur (Redação)", "score": 3}, {"r": 15, "squad": "LARANJA", "cat": "consultores", "person": "Danilo Cid", "score": 3}, {"r": 15, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Erika Pinheiro", "score": 3}, {"r": 15, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Luiza Cortoni", "score": 4}, {"r": 15, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 3}, {"r": 15, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 3}, {"r": 15, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Debora Galvão", "score": 3}, {"r": 15, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Roberta Konrath", "score": 3}, {"r": 15, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Gabriel Martoni (Design)", "score": 3}, {"r": 15, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 4}, {"r": 15, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 15, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Nathalia Bertozzi (Design de Serviço)", "score": 4}, {"r": 15, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Thales Balbino (Estratégia)", "score": 4}, {"r": 15, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Thalyta Munhoz (Estratégia)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "consultores", "person": "Danilo Cid", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_clientes", "person": "Erika Pinheiro", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_negocio", "person": "Luciane Neno", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Ana Beatriz", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Amanda Cinelli (Conteúdo)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Fernanda Casas (Design)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Nando Contato (DA)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Gabriel Martoni (Design)", "score": 3}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Isabella Herdy (Estratégia)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Louise Alves (Estratégia)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Marcela Bomfin (Conteúdo)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Rafael Torres (Design)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Stefany Pauly (Design de Produto)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "lideres_de_expertises", "person": "Thomas Cosin (Design)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Andre de Miranda (Arte Final)", "score": 3}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Erick Cruz (Design)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Giovanna Merlin (Design de Produto)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Igor Oliveira (Design)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Leonardo Knust (Design)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lorrany Ferreira (Planejamento)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Lucia Rabello (Arte Final)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Luiza Vaz (Design)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Marcela Bomfin (Conteúdo)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tereza Torres (Planejamento)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Thales Balbino (Estratégia)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Thalyta Munhoz (Estratégia)", "score": 4}, {"r": 16, "squad": "VERDE", "cat": "time_de_execucao", "person": "Tomás Backheuser (Estratégia)", "score": 4}, {"r": 17, "squad": "LARANJA", "cat": "consultores", "person": "Danilo Cid", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Luiza Cortoni", "score": 4}, {"r": 17, "squad": "LARANJA", "cat": "lideres_clientes", "person": "Marcelle Villar", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "lideres_de_negocio", "person": "Natalie Kochmann", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Anne Ashimine", "score": 4}, {"r": 17, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Debora Galvão", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Larissa Nascimento", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "time_de_relacionamento", "person": "Roberta Konrath", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Alexandre Vasquez (Redação)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bárbara Cecília (Planejamento)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Bruna Savino (Design de Produto)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Lucas Figueira (Conteúdo)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Luisa Simões Maia (Mídia)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Marina Bruzadin (Estratégia)", "score": 4}, {"r": 17, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Marina Prates (Planejamento)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "lideres_de_expertises", "person": "Rodrigo Cardozo (DA)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Emanuel Carvalho (Redação)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Erick Cruz (Design)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gabriel Reis (DA)", "score": 4}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Gustavo Faria (Design)", "score": 4}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lorrany Ferreira (Planejamento)", "score": 4}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Lucas Figueira (Conteúdo)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Natalia Stern (Design)", "score": 4}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Patrícia Ferreira (DA)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Thales Balbino (Estratégia)", "score": 3}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "person": "Thalyta Munhoz (Estratégia)", "score": 3}], "comments": [{"r": 3, "squad": "LARANJA", "cat": "lideres_clientes", "text": "Marcelle é uma LC muito presente no dia a dia. Está sempre acessível para apoiar e contribuir com o time para entregas consistentes.", "sent": "positivo"}, {"r": 4, "squad": "VERDE", "cat": "lideres_clientes", "text": "Acredito que a Marcele supera as expectativas, mas me questiono sobre a definição de líder cliente colocada na etapa anterior. Ele não é responsável pelo relacionamento com o cliente e tb não é responsável por liderar o projeto dentro da ac. Entendo tb que a gestão de tempo não fica sob responsabilidade do líder cliente.", "sent": "misto"}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_negocio", "text": "Sempre presente e envolvida em todas as questões, existe muita troca entre nós.", "sent": "positivo"}, {"r": 4, "squad": "VERDE", "cat": "lideres_de_expertises", "text": "Fernanda Maya e Manzano são ótimas profissionais, mas o time de execução da squad é reduzido para o volume de demandas, o que limita potencial de atuação. Ainda assim, entregam o máximo dentro das possibilidades. Gostaria de marcar que superam a expectativa, mas encontramos este cenário citado.\n\nMarcela Bomfim entrega com qualidade, mas poderia ter uma postura mais propositiva em alguns momentos. \n\nRTVC é um ponto de atenção para mim. Sinto falta de uma atuação mais firme, com acompanhamento efetivo das demandas e da qualidade das entregas. Em alguns momentos, percebo que responsabilidades acabam sendo repassadas para outras áreas. Também entendo que o acompanhamento técnico entre RTVC, produtora e criação poderia acontecer sem a necessidade de envolver o relacionamento em todas as etapas.\n\nPedro: Em um projeto específico, senti falta de um acompanhamento mais próximo dele em relação à relevância, complexidade e responsabilidade da entrega. Durante as férias da DA N4, a condução técnica ficou concentrada em uma redatora que não possuía a mesma experiência para esse tipo de demanda. Por esta falta, tb precisei avaliar tecnicamente um trabalho de DA N5, papel que não deveria estar sob minha responsabilidade.", "sent": "misto"}, {"r": 4, "squad": "VERDE", "cat": "time_de_execucao", "text": "Gustavo Faria se destaca pela boa vontade e parceria.\n\nLorrany se destaca pela parceria, comprometimento e genuína preocupação em entregar o melhor resultado possível. Além da qualidade do seu trabalho, foi uma pessoa fundamental no meu processo de adaptação, dando visibilidade das entregas e me orientando em demandas e processos que eu ainda não conhecia. Em um cenário em que eu era nova na agência e não existe uma definição clara de ficha de produto e responsabilidades, esse suporte foi essencial para que eu entendesse os fluxos e conseguisse atuar com mais segurança.\n\nNat Stern sempre quer entregar o melhor.\nNath B muito parceira.\n\nSofie entrega o que é esperado, mas acredito que poderia ter um envolvimento mais ativo. Por conhecer a conta há bastante tempo, vejo espaço para um acompanhamento mais próximo das demandas e um maior senso de protagonismo e responsabilidade sobre os projetos.\n\nTereza é nota 10. Comprometida sempre com a melhor entrega. Se aprofunda no trabalho.\n\nYuri: muito disposto, muito disponível, tem conhecimento da entrega que está fazendo.", "sent": "misto"}, {"r": 5, "squad": "LARANJA", "cat": "consultores", "text": "É preciso mais presença", "sent": "atencao"}, {"r": 5, "squad": "LARANJA", "cat": "time_de_relacionamento", "text": "É preciso melhorar no jogo com o cliente para estimular o crescimento mútuo conta+agência", "sent": "atencao"}, {"r": 7, "squad": "MULTISQUAD", "cat": "consultores", "text": "Danilo Cid muito próximo da equipe", "sent": "positivo"}, {"r": 7, "squad": "MULTISQUAD", "cat": "lideres_clientes", "text": "Luiza Cortoni acertiva", "sent": "positivo"}, {"r": 8, "squad": "LARANJA", "cat": "consultores", "text": "Acredito que os consultores são muito bons, acho que um ganho possível é trazer mais clareza nos direcionamentos (especialmente perto de prazos sensíveis) para facilitar o fluxo de projetos", "sent": "misto"}, {"r": 9, "squad": "LARANJA", "cat": "lideres_clientes", "text": "São figuras presentes e que jogam junto.", "sent": "positivo"}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_negocio", "text": "Nane joga junto com o time, tem uma tranquilidade e um grande respeito na forma de lidar com as pessoas. É uma ótima profissional e uma pessoa querida.", "sent": "positivo"}, {"r": 9, "squad": "LARANJA", "cat": "lideres_de_expertises", "text": "Os líderes avaliados são super competentes e entendem a linguagem e a cultura AC.", "sent": "positivo"}, {"r": 9, "squad": "LARANJA", "cat": "time_de_execucao", "text": "O mesmo feedback: os avaliados compartilham da linguagem e do jeito de fazer AC.", "sent": "positivo"}, {"r": 11, "squad": "VERDE", "cat": "consultores", "text": "Postura de donos, presença relevante pros clientes, agregam muito quando estão com o time e na relação com cliente", "sent": "positivo"}, {"r": 11, "squad": "VERDE", "cat": "lideres_clientes", "text": "Muito atuantes e assertivas nas contas que atuamos juntas.", "sent": "positivo"}, {"r": 11, "squad": "VERDE", "cat": "time_de_relacionamento", "text": "Muito comprometida, contribuiu enormemente, domina o que faz e é uma profissional para cuidarmos e darmos espaço pra crescer", "sent": "positivo"}, {"r": 11, "squad": "VERDE", "cat": "lideres_de_expertises", "text": "No geral, falta liderança das expertises, deixam muito a liderança para o relacionamento e não abraçam os projetos como deles.", "sent": "atencao"}, {"r": 13, "squad": "LARANJA", "cat": "consultores", "text": "Bom, o que falar do Danilo, né? Não tem o que falar, pq nunca temos a presença dele em nenhum projeto de comunicação...", "sent": "atencao"}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_negocio", "text": "A Nathalie precisa começar a resolver os problemas em vez de só pressionar o time", "sent": "atencao"}, {"r": 13, "squad": "LARANJA", "cat": "lideres_de_expertises", "text": "Valorizem o Pedro, apesar de polêmico, era uma pessoa assim que faltava nessa agência...", "sent": "positivo"}, {"r": 16, "squad": "VERDE", "cat": "consultores", "text": "Danillo é participativo, está aberto a mudanças e tem um olhar muito apurado com feedbacks que agregam e melhoram todos os projetos.", "sent": "positivo"}, {"r": 16, "squad": "VERDE", "cat": "lideres_clientes", "text": "Erika sempre tem pontos fortes e importantes.", "sent": "positivo"}, {"r": 17, "squad": "LARANJA", "cat": "time_de_execucao", "text": "O Squad Laranja precisa receber mais carinho. O time inteiro está sobrecarregado, recebemos cobranças de preenchimento de timesheet às 23h da noite, mas quando nossas horas excedem, ninguém nos pergunta o que está havendo ou parece se importar. Os processos estão mal estruturados, há muitos ruídos internos. Sem contar que todos estamos fazendo muito além que a nossa função para tentar compensar a \"falta\" de alguém que já está atolado de demandas. Isso é um ciclo que vem se repetindo desde o fim do ano passado. Os briefings internos também precisam melhorar, tem atrasado processos. Outra coisa, a venda de projetos está cada vez mais confusa. Sério, não tem nada melhorando e o Time de Execução tá cada vez mais exausto.", "sent": "atencao"}], "respondents": [{"id": 1, "squad": "AZUL", "submit": "2026-06-23 22:36:34"}, {"id": 2, "squad": "LARANJA", "submit": "2026-06-23 20:24:41"}, {"id": 3, "squad": "LARANJA", "submit": "2026-06-23 19:51:52"}, {"id": 4, "squad": "VERDE", "submit": "2026-06-23 20:28:49"}, {"id": 5, "squad": "LARANJA", "submit": "2026-06-23 19:03:04"}, {"id": 6, "squad": "VERDE", "submit": "2026-06-23 18:54:19"}, {"id": 7, "squad": "MULTISQUAD", "submit": "2026-06-23 18:52:36"}, {"id": 8, "squad": "LARANJA", "submit": "2026-06-23 18:48:18"}, {"id": 9, "squad": "LARANJA", "submit": "2026-06-23 19:23:10"}, {"id": 10, "squad": "VERDE", "submit": "2026-06-23 18:42:39"}, {"id": 11, "squad": "VERDE", "submit": "2026-06-23 18:44:28"}, {"id": 12, "squad": "VERDE", "submit": "2026-06-23 18:37:11"}, {"id": 13, "squad": "LARANJA", "submit": "2026-06-23 18:37:44"}, {"id": 14, "squad": "LARANJA", "submit": "2026-06-23 18:37:48"}, {"id": 15, "squad": "LARANJA", "submit": "2026-06-23 18:37:59"}, {"id": 16, "squad": "VERDE", "submit": "2026-06-23 18:34:14"}, {"id": 17, "squad": "LARANJA", "submit": "2026-06-23 18:43:42"}]}</script>
+<script>
+const SEED = JSON.parse(document.getElementById('data').textContent);
+let DATA = SEED;
+
+/* ===== Squad da PESSOA AVALIADA — mapa vindo do ClickUp "Squad a partir Nov/25" ===== */
+const PERSON_SQUAD={"agnelo sampaio": "AZUL", "alexandre vasquez": "LARANJA", "amanda cinelli": "AZUL", "ana beatriz": "VERDE", "analu cottas": "VERDE", "andre miranda": "MULTISQUAD", "anne ashimine": "LARANJA", "barbara cecilia": "LARANJA", "barbara gomes": "LARANJA", "bruna savino": "MULTISQUAD", "carolina alcantara": "MULTISQUAD", "carolina cintra": "AZUL", "danilo cid": "MULTISQUAD", "debora barbosa": "LARANJA", "debora galvao": "LARANJA", "emanuel carvalho": "LARANJA", "erick cruz": "LARANJA", "erika pinheiro": "MULTISQUAD", "felipe garcia": "AZUL", "fernanda casas": "AZUL", "fernanda galluzzi": "MULTISQUAD", "fernanda kohlmann": "AZUL", "fernanda manzano": "VERDE", "fernanda maya": "VERDE", "fernando contato": "AZUL", "fernando rocco": "AZUL", "gabriel catte": "AZUL", "gabriel martoni": "LARANJA", "gabriel reis": "LARANJA", "gilson matos": "VERDE", "giovanna merlin": "MULTISQUAD", "gustavo faria": "LARANJA", "icaro ripari": "MULTISQUAD", "igor oliveira": "AZUL", "isabella herdy": "AZUL", "isadora doria": "AZUL", "iuren ramiro": "LARANJA", "jonas ramos": "AZUL", "julia gachineiro": "LARANJA", "julia garcia": "LARANJA", "larissa nascimento": "LARANJA", "leonardo knust": "LARANJA", "lorrany ferreira": "LARANJA", "louise alves": "VERDE", "lucas figueira": "LARANJA", "lucas taue": "AZUL", "lucia rabello": "MULTISQUAD", "luciane neno": "VERDE", "luisa simoes": "MULTISQUAD", "luisa simoes maia": "MULTISQUAD", "luiza cortoni": "MULTISQUAD", "luiza vaz": "VERDE", "marcela bomfin": "VERDE", "marcelle villar": "MULTISQUAD", "marina bruzadin": "LARANJA", "marina prates": "AZUL", "nando contato": "AZUL", "natalia bertozzi": "MULTISQUAD", "natalia silvestre": "MULTISQUAD", "natalia stern": "VERDE", "natalie kochmann": "LARANJA", "natalie stern": "VERDE", "nathalia bertozzi": "MULTISQUAD", "nilton jr": "AZUL", "paola gasparini": "MULTISQUAD", "patricia ferreira": "LARANJA", "pedro gouveia": "MULTISQUAD", "rafael torres": "VERDE", "roberta konrath": "LARANJA", "rodrigo cardozo": "LARANJA", "samanta fonseca": "AZUL", "sofie guedes": "VERDE", "stefany pauly": "MULTISQUAD", "stefany souza": "MULTISQUAD", "taynara lacerda": "MULTISQUAD", "tereza torres": "VERDE", "thales balbino": "LARANJA", "thalyta munhoz": "LARANJA", "thomas cosin": "VERDE", "tomas backheuser": "VERDE", "vanessa freire": "VERDE", "victor zamur": "AZUL", "vitor reis": "VERDE", "yuri buratto": "AZUL"};
+const PERSON_TABLE=[[["ana","carolina","alcantara","pereira"],"MULTISQUAD"],[["ana","luisa","cottas","teixeira"],"VERDE"],[["camila","camba","garcia"],"VALOMETRY"],[["fernando","paula","rocco"],"AZUL"],[["gabriel","souza","catte"],"AZUL"],[["gabriel","vinicius","gesteira","reis"],"LARANJA"],[["gilson","matos","xavier"],"VERDE"],[["guilherme","bortoletto","fregonesi"],"MULTISQUAD"],[["hugo","rafael","pereira","eleterio"],"MULTISQUAD"],[["isadora","liborio","andrade","oliveira"],"MULTISQUAD"],[["iuren","alves","lima","weissmann","ramiro"],"LARANJA"],[["jonas","felipe","ramos"],"AZUL"],[["julia","carolina","garcia"],"LARANJA"],[["julia","ribeiro","gachineiro"],"LARANJA"],[["luciane","scharth","mesquita","neno"],"VERDE"],[["luisa","costa","campos","moura"],"LARANJA"],[["maria","claudia","stelzer","reis"],"VERDE"],[["rafael","dyer","barones","nogueira"],"VERDE"],[["samanta","carolina","ribeiro","fonseca"],"AZUL"],[["vitor","hugo","gois","reis"],"VERDE"],[["icaro","ripari"],"MULTISQUAD"],[["agnelo","teixeira","sampaio"],"AZUL"],[["alexandre","culturati","vasquez"],"LARANJA"],[["aluysio","augusto","athayde"],"VALOMETRY"],[["amanda","vasconcellos","cinelli","fiuza","cunha"],"AZUL"],[["ana","beatriz","barroso","braga"],"VERDE"],[["ana","luiza","taunay","graca","couto"],"MULTISQUAD"],[["andre","miranda"],"MULTISQUAD"],[["anne","lie","ashimine","oliveira"],"LARANJA"],[["barbara","cecilia","souza","gomes"],"LARANJA"],[["bianca","gabrielli","arcilia","souza"],"VALOMETRY"],[["bruna","savino"],"MULTISQUAD"],[["carolina","cintra"],"AZUL"],[["danilo","correa","costa","cid"],"MULTISQUAD"],[["debora","bastos","galvao","barbosa"],"LARANJA"],[["emanuel","victor","carvalho"],"LARANJA"],[["erick","bianchi","castelhano","cruz"],"LARANJA"],[["erika","brunner","souza","pinheiro"],"MULTISQUAD"],[["felipe","garcia","nascimento"],"AZUL"],[["fernanda","galvao","casas"],"AZUL"],[["fernanda","manzano","carvalho"],"VERDE"],[["fernanda","ranier","franca","kohlmann"],"AZUL"],[["fernanda","uliano","schneider","maya"],"VERDE"],[["fernando","magalhaes","contato"],"AZUL"],[["gabriel","holmes","pereira"],"VALOMETRY"],[["gabriel","martoni","carvalho"],"LARANJA"],[["gabriela","chrisostomo"],"VALOMETRY"],[["giovanna","dias","merlin"],"MULTISQUAD"],[["gustavo","henrique","ferreira","faria"],"LARANJA"],[["igor","oliveira","medeiros","silva"],"AZUL"],[["isabella","alcantara","herdy","silva"],"AZUL"],[["isadora","prado","doria"],"AZUL"],[["larissa","aparecida","santos","nascimento"],"LARANJA"],[["leonardo","electo","knust","rolim"],"LARANJA"],[["leticia","oliveira","navarro"],"AZUL"],[["lorrany","oliveira","silva","ferreira"],"LARANJA"],[["louise","cruz","alves"],"VERDE"],[["lucas","moura","figueira"],"LARANJA"],[["lucas","vasconcelos","santos","soares"],"VERDE"],[["lucas","yukito","taue"],"AZUL"],[["lucia","rabello","lemos"],"MULTISQUAD"],[["luisa","simoes","maia"],"MULTISQUAD"],[["luiza","martins","pereira","vaz"],"VERDE"],[["luiza","zveibil","cortoni"],"MULTISQUAD"],[["lidia","rueff","pereira","felix"],"LARANJA"],[["marcela","bomfin","tavares","silva"],"VERDE"],[["marcelle","villar","farias"],"MULTISQUAD"],[["marcelo","dias"],"VALOMETRY"],[["marcia","tabajara","hollanda","goncalves"],"VERDE"],[["maria","alvina","melo","branco"],"AZUL"],[["maria","fernanda","evaristo","costa","galluzzi"],"MULTISQUAD"],[["maria","isabel","borges","walter","carneiro"],"VERDE"],[["maria","tereza","lima","torres"],"VERDE"],[["marina","bruzadin"],"LARANJA"],[["marina","prates","barbosa"],"AZUL"],[["mikelly","kelriany","santanna","araujo"],"MULTISQUAD"],[["murillo","moretti"],"MULTISQUAD"],[["natalia","benusiglio","stern"],"VERDE"],[["natalia","porto","silvestre"],"MULTISQUAD"],[["natalie","basbaum","kochmann"],"LARANJA"],[["nathalia","bertozzi","santos","borges"],"MULTISQUAD"],[["nilton","conceicao","junior"],"AZUL"],[["paola","wendel","gasparini"],"MULTISQUAD"],[["patricia","ferreira","silva"],"LARANJA"],[["pedro","gouveia","silva"],"MULTISQUAD"],[["rafael","mello","torres"],"VERDE"],[["rafaella","paques","guimaraes"],"AZUL"],[["roberta","brigido","konrath"],"LARANJA"],[["rodrigo","luiz","cardozo"],"LARANJA"],[["rodrigo","souza","lima"],"VERDE"],[["sofie","goncalves","guedes"],"VERDE"],[["stefany","pauly","souza"],"MULTISQUAD"],[["suelen","mandelli","carvalho","ribeiro"],"AZUL"],[["suellen","coutinho","silva"],"LARANJA"],[["taynara","henrique","lacerda"],"MULTISQUAD"],[["thales","jose","santos","balbino"],"LARANJA"],[["thalyta","munhoz"],"LARANJA"],[["thomas","henrique","faria","cosin"],"VERDE"],[["tomas","backheuser","britto"],"VERDE"],[["vanessa","meireles","freire"],"VERDE"],[["victor","camargo","zamur"],"AZUL"],[["yuri","oliveira","buratto"],"AZUL"]];
+const SQUAD_LABELS={LARANJA:'Laranja',VERDE:'Verde',AZUL:'Azul',MULTISQUAD:'Multisquad',VALOMETRY:'Valometry',LAJE:'Laje',SEM:'Sem squad'};
+const SQUAD_ORDER=['LARANJA','VERDE','AZUL','MULTISQUAD','VALOMETRY','LAJE','SEM'];
+function _sa(s){return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+const _PSTOP=['de','da','do','dos','das','e'];
+function _ptoks(s){return _sa(s).toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[^a-z\s]/g,' ').split(/\s+/).filter(t=>t&&!_PSTOP.includes(t));}
+/* Retorna o código da squad da pessoa avaliada (LARANJA/VERDE/AZUL/MULTISQUAD/VALOMETRY/LAJE/SEM) */
+function personSquad(p){
+  const t=_ptoks(p); const k=t.join(' ');
+  if(PERSON_SQUAD[k]) return PERSON_SQUAD[k];
+  if(t.length){ const hits=new Set();
+    for(const e of PERSON_TABLE){ const tt=e[0]; if(t.every(x=>tt.indexOf(x)>=0)) hits.add(e[1]); }
+    if(hits.size===1) return hits.values().next().value;
+  }
+  return 'SEM';
+}
+
+let CATS = DATA.categories;
+let CATNAME = Object.fromEntries(CATS.map(c=>[c.id,c.name]));
+const SB_URL='https://olunudlchertqqwwardy.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9sdW51ZGxjaGVydHFxd3dhcmR5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIyNDE1MjUsImV4cCI6MjA5NzgxNzUyNX0.PnzKF2sO88rg_ZLOHt1jmIKR15-P8HQukmFWgysj4yc';
+let sb=null; try{ if(window.supabase&&window.supabase.createClient) sb=window.supabase.createClient(SB_URL,SB_KEY); }catch(e){}
+const RAMP = {1:'var(--r1)',2:'var(--r2)',3:'var(--r3)',4:'var(--r4)'};
+const SENT = {positivo:{lab:'Positivo',c:'var(--r4)',bg:'var(--r4-bg)'},atencao:{lab:'Ponto de atenção',c:'var(--r2)',bg:'var(--r2-bg)'},misto:{lab:'Misto',c:'var(--r3)',bg:'var(--r3-bg)'}};
+
+const state = { squad:'ALL', tab:'overview', sort:'avg', sentiment:'all', cmtCat:'all', quarter:'Q2' };
+const QORDER=['Q1','Q2','Q3','Q4'];
+const QLABEL={Q1:'1º Tri',Q2:'2º Tri',Q3:'3º Tri',Q4:'4º Tri'};
+let QUARTERS={};
+function availableQuarters(){ return QORDER.filter(q=>QUARTERS[q]); }
+function mergePayloads(keys){
+  const ratings=[],comments=[],respondents=[],squadCounts={}; let cats=[];
+  keys.forEach(k=>{ const p=QUARTERS[k].payload;
+    p.ratings.forEach(r=>ratings.push(r)); p.comments.forEach(c=>comments.push(c)); p.respondents.forEach(r=>respondents.push(r));
+    Object.keys(p.squadCounts||{}).forEach(s=>squadCounts[s]=(squadCounts[s]||0)+p.squadCounts[s]);
+    if(p.categories && p.categories.length>cats.length) cats=p.categories; });
+  return {meta:{totalResponses:respondents.length,totalRatings:ratings.length,totalComments:comments.length,dateMin:'',dateMax:'',scaleMin:1,scaleMax:4},squadCounts,categories:cats,ratings,comments,respondents};
+}
+function activePayload(){
+  const avail=availableQuarters();
+  if(state.quarter==='all') return mergePayloads(avail);
+  if(QUARTERS[state.quarter]) return QUARTERS[state.quarter].payload;
+  return {meta:{totalResponses:0,totalRatings:0,totalComments:0,dateMin:'',dateMax:'',scaleMin:1,scaleMax:4},squadCounts:{},categories:[],ratings:[],comments:[],respondents:[]};
+}
+function setQuarter(q){ state.quarter=q; applyData(activePayload()); renderQuarterBar(); }
+function renderQuarterBar(){
+  const bar=document.getElementById('quarterbar'); if(!bar) return;
+  bar.querySelectorAll('.pill').forEach(p=>p.remove());
+  const avail=availableQuarters();
+  const opts=[]; if(avail.length>1) opts.push(['all','Todos']);
+  avail.forEach(q=>opts.push([q,QLABEL[q]]));
+  opts.forEach(([id,label])=>{
+    const ct = id==='all' ? avail.reduce((s,q)=>s+QUARTERS[q].payload.meta.totalResponses,0) : QUARTERS[id].payload.meta.totalResponses;
+    const b=document.createElement('button'); b.className='pill'; b.setAttribute('aria-pressed',state.quarter===id);
+    b.innerHTML=label+' <span class="ct">'+ct+'</span>'; b.onclick=()=>setQuarter(id); bar.appendChild(b);
+  });
+  bar.style.display = avail.length ? 'flex':'none';
+}
+
+/* ----- aggregation ----- */
+const filtered = () => state.squad==='ALL' ? DATA.ratings : DATA.ratings.filter(r=>personSquad(r.person)===state.squad);
+const filteredCmts = () => DATA.comments; /* comentários são por categoria, não por squad da pessoa avaliada */
+
+function band(avg){
+  if(avg>=3.5) return {c:'var(--r4)',bg:'var(--r4-bg)',lab:'Forte'};
+  if(avg>=3.0) return {c:'var(--r3)',bg:'var(--r3-bg)',lab:'Bom'};
+  if(avg>=2.5) return {c:'var(--r2)',bg:'var(--r2-bg)',lab:'Atenção'};
+  return {c:'var(--r1)',bg:'var(--r1-bg)',lab:'Crítico'};
+}
+function mean(arr){return arr.length? arr.reduce((a,b)=>a+b,0)/arr.length : 0;}
+
+function peopleStats(catId){
+  const rows = filtered().filter(r=>r.cat===catId);
+  const byPerson = {};
+  rows.forEach(r=>{ (byPerson[r.person]=byPerson[r.person]||[]).push(r.score); });
+  return Object.entries(byPerson).map(([person,scores])=>{
+    const dist={1:0,2:0,3:0,4:0}; scores.forEach(s=>dist[s]++);
+    return {person, n:scores.length, avg:mean(scores), dist};
+  });
+}
+function catAverages(){
+  return CATS.map(c=>{
+    const s = filtered().filter(r=>r.cat===c.id).map(r=>r.score);
+    const ppl = new Set(filtered().filter(r=>r.cat===c.id).map(r=>r.person)).size;
+    return {id:c.id,name:c.name,avg:mean(s),n:s.length,ppl};
+  });
+}
+
+/* ----- renderers ----- */
+function renderSquadBar(){
+  const bar=document.getElementById('squadbar');
+  const persons={};                                   // squad -> Set(pessoa avaliada)
+  DATA.ratings.forEach(r=>{ const s=personSquad(r.person); (persons[s]=persons[s]||new Set()).add(r.person); });
+  const present=SQUAD_ORDER.filter(s=>persons[s]&&persons[s].size);
+  if(state.squad!=='ALL' && present.indexOf(state.squad)<0) state.squad='ALL';
+  const totalPpl=new Set(DATA.ratings.map(r=>r.person)).size;
+  const opts=[['ALL','Todas',totalPpl],...present.map(s=>[s,SQUAD_LABELS[s],persons[s].size])];
+  bar.querySelectorAll('.pill').forEach(p=>p.remove());
+  opts.forEach(([id,label,ct])=>{
+    const b=document.createElement('button');
+    b.className='pill'; b.setAttribute('aria-pressed', state.squad===id);
+    b.innerHTML=`${label} <span class="ct">${ct}</span>`;
+    b.onclick=()=>{state.squad=id; renderAll();};
+    bar.appendChild(b);
+  });
+}
+function renderKpis(){
+  const f=filtered();
+  const respCount = DATA.meta.totalResponses; /* respostas são globais; o filtro de squad afeta médias/pessoas, não a contagem de questionários */
+  const avg=mean(f.map(r=>r.score));
+  const ppl=new Set(f.map(r=>r.person)).size;
+  const cmts=filteredCmts().length;
+  const b=band(avg);
+  const k=[
+    ['Respostas',respCount,'questionários completos'],
+    ['Média geral',avg.toFixed(2),`<span style="color:${b.c}">${b.lab}</span> · escala 1–4`,true],
+    ['Pessoas avaliadas',ppl,'com ao menos 1 nota'],
+    ['Comentários',cmts,'campos abertos preenchidos'],
+  ];
+  document.getElementById('kpis').innerHTML=k.map(([l,v,note,isAvg])=>`
+    <div class="kpi">
+      <div class="k-lbl">${l}</div>
+      <div class="k-val" ${isAvg?`style="color:${b.c}"`:''}>${v}</div>
+      <div class="k-note">${note}</div>
+    </div>`).join('');
+}
+function renderTabs(){
+  const tabs=document.getElementById('tabs');
+  const items=[['overview','Visão geral'],...CATS.map(c=>[c.id,c.name])];
+  tabs.innerHTML=items.map(([id,label])=>`
+    <button class="tab" role="tab" aria-selected="${state.tab===id}" data-tab="${id}">${label}</button>`).join('');
+  tabs.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{state.tab=t.dataset.tab; renderTabs(); renderView();});
+}
+function distBar(dist,n){
+  const seg=[1,2,3,4].map(s=>{
+    const w = n? (dist[s]/n*100):0;
+    return w>0?`<span style="width:${w}%;background:${RAMP[s]}" title="Nota ${s}: ${dist[s]}"></span>`:'';
+  }).join('');
+  return `<div class="distwrap"><div class="dist">${seg}</div><div class="dn">${n} ${n===1?'avaliação':'avaliações'}</div></div>`;
+}
+function legend(){
+  return `<div class="legend">
+    <span class="li"><span class="sw" style="background:var(--r4)"></span>Nota 4</span>
+    <span class="li"><span class="sw" style="background:var(--r3)"></span>Nota 3</span>
+    <span class="li"><span class="sw" style="background:var(--r2)"></span>Nota 2</span>
+    <span class="li"><span class="sw" style="background:var(--r1)"></span>Nota 1</span>
+  </div>`;
+}
+function renderView(){
+  const v=document.getElementById('view');
+  if(state.tab==='overview'){ renderOverview(v); }
+  else { renderCategory(v, state.tab); }
+}
+function renderOverview(v){
+  const cards=catAverages();
+  const cmts=filteredCmts();
+  v.innerHTML=`
+    <div class="sec-head"><div class="sec-title">Média por categoria</div>
+      <div class="sec-meta">clique numa categoria para ver as pessoas</div></div>
+    <div class="cat-grid">${cards.map(c=>{
+      const b=band(c.avg);
+      return `<button class="cat-card" data-tab="${c.id}">
+        <div class="cc-top"><span class="cc-name">${c.name}</span></div>
+        <div class="cc-avg">${c.avg?c.avg.toFixed(2):'—'}<small>/4</small></div>
+        ${distBarFor(c.id)}
+      </button>`;
+    }).join('')}</div>
+    <div class="sec-head" style="margin-top:36px"><div class="sec-title">Comentários</div>
+      <div class="sec-meta">${cmts.length} no recorte atual</div></div>
+    ${renderComments(cmts, true)}`;
+  v.querySelectorAll('.cat-card').forEach(c=>c.onclick=()=>{state.tab=c.dataset.tab;renderTabs();renderView();window.scrollTo({top:0});});
+  bindSent(v);
+}
+function distBarFor(catId){
+  const s=filtered().filter(r=>r.cat===catId).map(r=>r.score);
+  const dist={1:0,2:0,3:0,4:0}; s.forEach(x=>dist[x]++);
+  return distBar(dist,s.length);
+}
+function renderCategory(v,catId){
+  let ppl=peopleStats(catId);
+  if(state.sort==='avg') ppl.sort((a,b)=>b.avg-a.avg||b.n-a.n);
+  else if(state.sort==='n') ppl.sort((a,b)=>b.n-a.n||b.avg-a.avg);
+  else ppl.sort((a,b)=>a.person.localeCompare(b.person,'pt'));
+  const catAvg=mean(filtered().filter(r=>r.cat===catId).map(r=>r.score));
+  const cmts=filteredCmts().filter(c=>c.cat===catId);
+  const sb=(id,label)=>`<button class="sortbtn" aria-pressed="${state.sort===id}" data-sort="${id}">${label}</button>`;
+  v.innerHTML=`
+    <div class="sec-head">
+      <div><div class="sec-title">${CATNAME[catId]}</div>
+        <div class="sec-meta">média da categoria ${catAvg?catAvg.toFixed(2):'—'}/4 · ${ppl.length} pessoas</div></div>
+      <div class="sort"><span class="lbl">Ordenar</span>${sb('avg','Média')}${sb('n','Nº notas')}${sb('name','A–Z')}</div>
+    </div>
+    ${legend()}
+    <div class="people">${ppl.length?ppl.map((p,i)=>{
+      const b=band(p.avg);
+      const role=p.person.match(/\(([^)]+)\)/);
+      const nm=p.person.replace(/\s*\([^)]+\)\s*/,'').trim();
+      return `<div class="prow">
+        <div class="rank">${i+1}</div>
+        <div class="pinfo"><div class="pname">${nm}</div>${role?`<div class="pn-sub">${role[1]}</div>`:''}</div>
+        ${distBar(p.dist,p.n)}
+        <div class="avgbadge"><span class="dot" style="background:${b.c}"></span><span class="av" style="color:${b.c}">${p.avg.toFixed(2)}</span></div>
+      </div>`;
+    }).join(''):'<div class="empty">Nenhuma avaliação nesta categoria para o squad selecionado.</div>'}</div>
+    <div class="sec-head" style="margin-top:34px"><div class="sec-title">Comentários · ${CATNAME[catId]}</div>
+      <div class="sec-meta">${cmts.length}</div></div>
+    ${renderComments(cmts, false)}`;
+  v.querySelectorAll('.sortbtn').forEach(s=>s.onclick=()=>{state.sort=s.dataset.sort;renderView();});
+  bindSent(v);
+}
+function sentFilterBar(list){
+  const counts={all:list.length,positivo:0,atencao:0,misto:0};
+  list.forEach(c=>counts[c.sent]++);
+  const opt=[['all','Todos'],['positivo','Positivos'],['misto','Mistos'],['atencao','Pontos de atenção']];
+  return `<div class="sentbar">${opt.map(([id,lab])=>`
+    <button class="sentpill" data-sent="${id}" aria-pressed="${state.sentiment===id}">
+      ${id!=='all'?`<span class="sdot" style="background:${SENT[id].c}"></span>`:''}${lab}
+      <span class="sct">${counts[id]}</span></button>`).join('')}</div>`;
+}
+function cmtCard(c){
+  const s=SENT[c.sent];
+  return `<div class="cmt" style="border-left:3px solid ${s.c}">
+    <div class="c-meta"><span class="tag sent" style="background:${s.bg};color:${s.c}">${s.lab}</span></div>
+    <p>${escapeHtml(c.text)}</p>
+  </div>`;
+}
+const SENTORDER={positivo:0,misto:1,atencao:2};
+function catFilterBar(list){
+  const counts={all:list.length};
+  CATS.forEach(c=>counts[c.id]=0);
+  list.forEach(c=>counts[c.cat]++);
+  const opt=[['all','Todas'],...CATS.map(c=>[c.id,c.name])];
+  return `<div class="sentbar catbar">${opt.map(([id,lab])=>{
+    if(id!=='all' && !counts[id]) return '';
+    return `<button class="sentpill" data-catf="${id}" aria-pressed="${state.cmtCat===id}">${lab} <span class="sct">${counts[id]}</span></button>`;
+  }).join('')}</div>`;
+}
+function renderComments(list, group){
+  const catFiltered = (group && state.cmtCat!=='all') ? list.filter(c=>c.cat===state.cmtCat) : list;
+  const cBar = group ? catFilterBar(list) : '';
+  const sBar = sentFilterBar(catFiltered);
+  let items = state.sentiment==='all' ? catFiltered.slice() : catFiltered.filter(c=>c.sent===state.sentiment);
+  items.sort((a,b)=>SENTORDER[a.sent]-SENTORDER[b.sent]);
+  if(!items.length) return cBar+sBar+'<div class="empty">Nenhum comentário neste filtro.</div>';
+  let body;
+  if(group){
+    body = CATS.map(cat=>{
+      const g=items.filter(c=>c.cat===cat.id);
+      if(!g.length) return '';
+      return `<div class="cmt-group"><div class="cmt-grouphead">${cat.name} <span>${g.length}</span></div>
+        <div class="cmts">${g.map(cmtCard).join('')}</div></div>`;
+    }).join('');
+  } else {
+    body = `<div class="cmts">${items.map(cmtCard).join('')}</div>`;
+  }
+  return cBar+sBar+body;
+}
+function bindSent(v){
+  v.querySelectorAll('.sentpill[data-sent]').forEach(b=>b.onclick=()=>{state.sentiment=b.dataset.sent;renderView();});
+  v.querySelectorAll('.sentpill[data-catf]').forEach(b=>b.onclick=()=>{state.cmtCat=b.dataset.catf;renderView();});
+}
+function escapeHtml(s){return s.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));}
+
+function renderAll(){ renderSquadBar(); renderKpis(); renderTabs(); renderView(); }
+
+/* init */
+function fmtDate(s){ if(!s) return ''; const d=new Date(String(s).replace(' ','T')); if(isNaN(d)) return ''; return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'}); }
+function setStatus(msg,isErr){ const el=document.getElementById('ubStatus'); if(!el) return; el.className='ub-status'+(isErr?' err':''); el.innerHTML=msg||''; }
+function renderHeaderMeta(){
+  const q=state.quarter;
+  const qtxt = q==='all' ? 'somando os trimestres de 2026' : ('no '+(QLABEL[q]||q)+' de 2026');
+  const avaliados=new Set(DATA.ratings.map(r=>r.person)).size;
+  document.getElementById('sub').innerHTML='Pesquisa respondida por <b>'+DATA.meta.totalResponses+' pessoas</b> '+qtxt+', cobrindo <b>'+avaliados+' avaliados</b> em '+CATS.length+' categorias. Use os filtros e as abas para explorar — tudo recalcula em tempo real.';
+  document.getElementById('foot-left').textContent='Pesquisa de Squad · 2026 · '+DATA.meta.totalRatings+' avaliações · '+DATA.meta.totalComments+' comentários';
+  setStatus('');
+}
+function slug(s){ return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_+|_+$/g,''); }
+
+const POS_KW=['otim','excelente','nota 10','parceir','comprometi','destaca','competent','assertiv','acertiv','querid','domina','agrega','joga junto','disponivel','dispost','supera','dedicad','atencios','atuante','proativ','propositiv','fundamental','essencial','acessivel','contribu','presenca relevante','olhar apurado','participativ','envolvida','presente em'];
+const ATT_KW=['precis','falta','atencao','poderia','melhorar','sobrecarreg','exaust','confus','atras','ruido','problema','pression','limita','reduzid','mal estrutura','cobranc','ninguem','dificuldade','ausenc','deixa a desejar','demora','nunca temos','nao temos','sinto falta','mais firme'];
+function classifySent(t){
+  const n=String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  let p=0,a=0; POS_KW.forEach(k=>{ if(n.indexOf(k)>=0) p++; }); ATT_KW.forEach(k=>{ if(n.indexOf(k)>=0) a++; });
+  if(p>0&&a>0) return 'misto'; if(a>0) return 'atencao'; if(p>0) return 'positivo'; return 'misto';
+}
+/* Janelas de pesquisa que fogem do trimestre-calendário (ex.: pesquisa estendida).
+   Datas no formato AAAA-MM-DD, inclusivas. Respostas dentro da janela vão para o trimestre indicado.
+   Para ajustar no futuro, edite/adicione linhas aqui. */
+const QUARTER_OVERRIDES = [
+  { from:'2026-04-01', to:'2026-07-03', q:'Q2' }  // 2º Tri (junho) estendido ate 03/07/2026
+];
+function quarterOf(s){
+  if(!s) return null;
+  const m=String(s).match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(m){
+    const day=m[1]+'-'+m[2]+'-'+m[3];
+    for(const o of QUARTER_OVERRIDES){ if(day>=o.from && day<=o.to) return o.q; }
+    const mo=parseInt(m[2],10); if(mo>=1&&mo<=12) return 'Q'+Math.ceil(mo/3);
+  }
+  const d=new Date(String(s).replace(' ','T'));
+  if(!isNaN(d)) return 'Q'+Math.ceil((d.getUTCMonth()+1)/3);
+  return null;
+}
+/* Lê o CSV do Typeform e separa as respostas por trimestre, pela data de resposta (Submit Date). */
+function parseCsvByQuarter(text){
+  if(typeof Papa==='undefined') throw new Error('biblioteca de CSV não carregou (sem internet?)');
+  const parsed=Papa.parse(String(text).replace(/^\uFEFF/,'').trim(),{skipEmptyLines:true});
+  const rows=parsed.data; if(!rows.length) throw new Error('arquivo vazio');
+  const header=rows[0].map(h=>(h==null?'':String(h)));
+  const body=rows.slice(1);
+  const squadIdx=header.findIndex(h=>/squad/i.test(h));
+  if(squadIdx<0) throw new Error('coluna de SQUAD não encontrada');
+  let metaIdx=header.findIndex(h=>/^(Response Type|Start Date|Stage Date|Submit Date|Network ID|Tags|Ending)/i.test(h.trim()));
+  if(metaIdx<0) metaIdx=header.length;
+  const submitIdx=header.findIndex(h=>/Submit Date/i.test(h));
+  const startIdx=header.findIndex(h=>/Start Date/i.test(h));
+  const colCat={}, commentCols=[], cats=[]; let cur=[];
+  for(let i=squadIdx+1;i<metaIdx;i++){
+    const h=header[i].trim();
+    if(/aproveite este campo|Sobre sua avalia/i.test(h)){
+      const m=h.match(/\*\s*([^*]+?)\s*,?\s*\*/);
+      const name=(m?m[1]:h).trim(); const id=slug(name);
+      if(!cats.some(c=>c.id===id)) cats.push({id,name});
+      cur.forEach(ci=>colCat[ci]=id); commentCols.push({idx:i,catId:id}); cur=[];
+    } else { cur.push(i); }
+  }
+  const buckets={}; let semData=0;
+  function bk(q){ if(!buckets[q]) buckets[q]={ratings:[],comments:[],respondents:[],squadCounts:{},dates:[]}; return buckets[q]; }
+  body.forEach(function(row){
+    if(!row || row.every(c=>c==null||String(c).trim()==='')) return;
+    const dstr=(submitIdx>=0 && row[submitIdx]) ? String(row[submitIdx]) : (startIdx>=0 ? String(row[startIdx]||'') : '');
+    const q=quarterOf(dstr);
+    if(!q){ semData++; return; }
+    const B=bk(q);
+    const squad=(String(row[squadIdx]==null?'':row[squadIdx]).trim())||'(sem squad)';
+    const rid=B.respondents.length+1; B.squadCounts[squad]=(B.squadCounts[squad]||0)+1;
+    if(dstr) B.dates.push(dstr);
+    B.respondents.push({id:rid,squad,submit:dstr});
+    Object.keys(colCat).forEach(function(ci){
+      const raw=row[ci]; const v=parseInt(raw,10);
+      if(raw!=null && String(raw).trim()!=='' && !isNaN(v))
+        B.ratings.push({r:rid,squad,cat:colCat[ci],person:header[ci].replace(/\.\d+$/,'').trim(),score:v});
+    });
+    commentCols.forEach(function(cc){ const cv=String(row[cc.idx]==null?'':row[cc.idx]).trim(); if(cv) B.comments.push({r:rid,squad,cat:cc.catId,text:cv,sent:classifySent(cv)}); });
+  });
+  const out={};
+  Object.keys(buckets).forEach(function(q){
+    const b=buckets[q]; b.dates.sort();
+    out[q]={ meta:{totalResponses:b.respondents.length,totalRatings:b.ratings.length,totalComments:b.comments.length,dateMin:b.dates[0]||'',dateMax:b.dates[b.dates.length-1]||'',scaleMin:1,scaleMax:4}, squadCounts:b.squadCounts, categories:cats, ratings:b.ratings, comments:b.comments, respondents:b.respondents };
+  });
+  out.__semData=semData;
+  return out;
+}
+async function loadAllQuarters(){
+  if(!sb) return {};
+  const {data,error}=await sb.from('feedback_data').select('payload,quarter,filename,created_at').order('created_at',{ascending:false});
+  if(error||!data) return {};
+  const q={};
+  data.forEach(row=>{ const key=row.quarter||'Q2'; if(!q[key]) q[key]={payload:row.payload,filename:row.filename,created_at:row.created_at}; });
+  return q;
+}
+async function saveToSupabase(payload,filename,quarter){
+  if(!sb) return;
+  const {error}=await sb.from('feedback_data').insert({filename:filename||'upload', payload, quarter:quarter||null});
+  if(error) throw new Error('Supabase: '+error.message);
+}
+function applyData(payload){
+  DATA=payload; CATS=DATA.categories; CATNAME=Object.fromEntries(CATS.map(c=>[c.id,c.name]));
+  state.squad='ALL'; state.tab='overview'; state.sort='avg'; state.sentiment='all'; state.cmtCat='all';
+  renderAll(); renderHeaderMeta();
+}
+function handleUpload(file){
+  if(!file) return; const btn=document.getElementById('ubBtn'); btn.disabled=true; setStatus('Lendo arquivo…');
+  const reader=new FileReader();
+  reader.onload=async function(e){
+    try{
+      const byQ=parseCsvByQuarter(e.target.result);
+      const semData=byQ.__semData||0; delete byQ.__semData;
+      const keys=Object.keys(byQ).filter(q=>byQ[q].ratings.length).sort((a,b)=>QORDER.indexOf(a)-QORDER.indexOf(b));
+      if(!keys.length) throw new Error('nenhuma resposta com data válida encontrada (confira se é o export de respostas do Typeform)');
+      setStatus('Salvando '+keys.map(k=>QLABEL[k]||k).join(', ')+'…');
+      for(const q of keys){ await saveToSupabase(byQ[q], file.name, q); QUARTERS[q]={payload:byQ[q], filename:file.name}; }
+      state.quarter=keys[keys.length-1];
+      applyData(activePayload()); renderQuarterBar(); window.scrollTo({top:0});
+      let msg='Importado: '+keys.map(k=>QLABEL[k]||k).join(', ');
+      if(semData) msg+=' · '+semData+' resposta(s) ignorada(s) sem data';
+      setStatus(msg); setTimeout(function(){ setStatus(''); },5000);
+    }catch(err){ setStatus('Erro: '+err.message, true); }
+    finally{ btn.disabled=false; document.getElementById('ubFile').value=''; }
+  };
+  reader.onerror=function(){ setStatus('Erro ao ler o arquivo', true); btn.disabled=false; };
+  reader.readAsText(file,'UTF-8');
+}
+async function boot(){
+  const btn=document.getElementById('ubBtn'), inp=document.getElementById('ubFile');
+  btn.addEventListener('click',()=>inp.click());
+  inp.addEventListener('change',e=>handleUpload(e.target.files[0]));
+  if(sb){ setStatus('Carregando do Supabase…'); try{ QUARTERS=await loadAllQuarters(); }catch(e){ QUARTERS={}; } }
+  if(!Object.keys(QUARTERS).length){
+    QUARTERS={ 'Q2':{payload:SEED, filename:'carga inicial'} };
+    if(sb){ try{ await saveToSupabase(SEED,'carga inicial','Q2'); }catch(e){} }
+  }
+  const avail=availableQuarters();
+  state.quarter = avail.length>1 ? 'all' : (avail.length? avail[avail.length-1] : 'Q2'); // abre em 'Todos' quando há mais de um trimestre
+  applyData(activePayload()); renderQuarterBar();
+}
+/* ===== Senha de acesso (cadeado leve no front-end) ===== */
+/* Para trocar a senha, altere o valor abaixo e suba o arquivo de novo no Netlify. */
+/* Senhas aceitas — pode ter mais de uma. Para trocar/adicionar, edite esta lista. */
+const PANEL_PASSWORDS = ['2026@ac','123ac'];
+
+let _booted=false;
+function unlock(){
+  document.getElementById('gate').style.display='none';
+  document.body.style.overflow='';
+  if(!_booted){ _booted=true; boot().catch(function(){}); }
+}
+function tryUnlock(){
+  const v=document.getElementById('gatePass').value;
+  if(PANEL_PASSWORDS.includes(v)){ try{ sessionStorage.setItem('fb_ok','1'); }catch(e){} unlock(); }
+  else { document.getElementById('gateErr').textContent='Senha incorreta.'; document.getElementById('gatePass').select(); }
+}
+window.addEventListener('load',function(){
+  const gate=document.getElementById('gate');
+  document.getElementById('gateBtn').addEventListener('click',tryUnlock);
+  document.getElementById('gatePass').addEventListener('keydown',function(e){ if(e.key==='Enter') tryUnlock(); });
+  let ok=false; try{ ok=sessionStorage.getItem('fb_ok')==='1'; }catch(e){}
+  if(ok){ unlock(); }
+  else { gate.style.display='flex'; document.body.style.overflow='hidden'; document.getElementById('gatePass').focus(); }
+});
+</script>
+</body>
+</html>
